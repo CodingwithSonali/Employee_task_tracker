@@ -1,0 +1,50 @@
+<p>task-tracker works!</p>
+<h2>Employee Task Tracker</h2>
+
+<form (ngSubmit)="addTask()">
+  <label>Employee Name:</label>
+  <input type="text" [(ngModel)]="employeeName" name="employeeName" required>
+  <br><br>
+
+  <label>Task Title:</label>
+  <input type="text" [(ngModel)]="taskTitle" name="taskTitle" required>
+  <br><br>
+
+  <label>Priority:</label>
+  <select [(ngModel)]="priority" name="priority" required>
+    <option value="Low">Low</option>
+    <option value="Medium">Medium</option>
+    <option value="High">High</option>
+  </select>
+  <br><br>
+
+  <label>Due Date:</label>
+  <input type="date" [(ngModel)]="dueDate" name="dueDate" required>
+  <br><br>
+
+  <button type="submit">Add Task</button>
+</form>
+
+<hr>
+
+<h3>Task List</h3>
+
+<table border="1" *ngIf="tasks.length > 0">
+  <tr>
+    <th>Employee Name</th>
+    <th>Task Title</th>
+    <th>Priority</th>
+    <th>Due Date</th>
+  </tr>
+  <tr *ngFor="let task of tasks">
+    <td>{{ task.employeeName }}</td>
+    <td>{{ task.taskTitle }}</td>
+    <td [ngStyle]="getPriorityStyle(task.priority)">{{ task.priority }}</td>
+    <td>{{ task.dueDate }}</td>
+  </tr>
+</table>
+
+<div *ngIf="tasks.length == 0">
+  No tasks added yet.
+</div>
+
